@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wand Wizz Bakes | Conjured Confections from Arcane Ovens</title>
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+    <div id="glow-cursor"></div>
+    
+    <header class="navbar">
+        <div class="logo">Wand Wizz</div>
+        <nav>
+            <a href="#about">Story</a>
+            <a href="#menu">Spellbook</a>
+            <a href="#order" class="custom-button small">Order Hex</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="ambient-fog"></div>
+            <div class="hero-content">
+                <h1 class="glow-text">Baked in Shadows. <br>Served with Magic.</h1>
+                <p>Conjured confections fused from ancient dark craftsmanship and premium artistry.</p>
+                <a href="#menu" class="custom-button">Browse the Spellbook</a>
+            </div>
+        </section>
+
+        <!-- About/Story Section -->
+        <section id="about">
+            <div class="story-container">
+                <h2>The Ancient Recipe</h2>
+                <p>Born from a forgotten kitchen where ingredients speak whispers of enchantment. Every dessert created here is a ritual—a manifestation of arcane craftsmanship and precision baked in small magical batches.</p>
+            </div>
+        </section>
+
+        <!-- Menu Section (Spellbook) -->
+        <section id="menu">
+            <h2>The Spellbook</h2>
+            <div class="spellbook-grid">
+                <div class="spell-card nude-card">
+                    <div class="card-image"></div>
+                    <div class="card-content">
+                        <h3>Nude Chocolate Illusion</h3>
+                        <div class="price">8.50 gold</div>
+                        <p>Rich, dark chocolate tiers coated in glossy tempered ganache, conjuring absolute chocolate commitment.</p>
+                    </div>
+                </div>
+
+                <div class="spell-card marble-card">
+                    <div class="card-image"></div>
+                    <div class="card-content">
+                        <h3>The Grand Marble Swirl</h3>
+                        <div class="price">9.20 gold</div>
+                        <p>A beautifully dangerous fusion of dark chocolate and ethereal vanilla tides fused in small magical batches.</p>
+                    </div>
+                </div>
+
+                <div class="spell-card biscoff-card">
+                    <div class="card-image"></div>
+                    <div class="card-content">
+                        <h3>Lotus Biscoff Brownie Slab</h3>
+                        <div class="price">7.80 gold</div>
+                        <p>Fudgy dark slabs infused with premium Lotus Biscoff glaze and structured biscuit anchors for grounding warmth.</p>
+                    </div>
+                </div>
+
+                <div class="spell-card oreo-card">
+                    <div class="card-image"></div>
+                    <div class="card-content">
+                        <h3>Midnight Oreo Fudge Monoliths</h3>
+                        <div class="price">7.20 gold</div>
+                        <p>Fudgy chocolate monuments topped with crushed dark-cream spellcaps for rich sensory suspension.</p>
+                    </div>
+                </div>
+
+                <div class="spell-card cupcake-card">
+                    <div class="card-image"></div>
+                    <div class="card-content">
+                        <h3>Artisanal Mystique Cupcakes</h3>
+                        <div class="price">6.50 gold</div>
+                        <p>Intricately piped frosting crowns topped with Biscoff or Oreo artifacts, sculpted like edible runes.</p>
+                    </div>
+                </div>
+
+                <div class="spell-card nankhatai-card">
+                    <div class="card-image"></div>
+                    <div class="card-content">
+                        <h3>Ancient Nankhatai Spiced Rounds</h3>
+                        <div class="price">5.50 gold</div>
+                        <p>Nostalgic shortbread medallions baked to a crisp golden edge, releasing cardamon whispers that tether to absolute comfort.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Order Section -->
+        <section id="order">
+            <div class="parchment-scroll reveal-element">
+                <div class="scroll-content">
+                    <h2>Summon the Confection</h2>
+                    <p class="scroll-subtitle">Fill the ledger blanks to bind your order ritual.</p>
+                    <form id="order-form" onsubmit="return false;">
+                        <p class="sentence-form">
+                            Greetings, Wand Wizz. I, 
+                            <input type="text" id="cust-name" placeholder="[Your Name]" required>
+                            wish to conjure the 
+                            <input type="text" id="cust-item" placeholder="[Spellbook Item]" required>
+                            for my dark ritual. Deliver this creation to my realm using my communication coordinate 
+                            <input type="text" id="cust-address" placeholder="[Address / Coordinate]" required>.
+                        </p>
+                        <div class="wax-seal-wrapper">
+                            <button type="submit" class="wax-seal" onclick="castSpell()">
+                                <div class="wax-inner">CAST</div>
+                            </button>
+                            <span class="seal-label">Press to Seal Order</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mystic Toast notification -->
+        <div id="mystic-toast" class="mystic-toast">Scroll Summoned! Apparating...</div>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Wand Wizz Bakes. Cast with love in dark kitchen arches.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            window.showMysticToast = function(text) {
+                const toast = document.getElementById('mystic-toast');
+                toast.innerHTML = text;
+                toast.classList.add('active');
+                setTimeout(() => {
+                    toast.classList.remove('active');
+                }, 2800);
+            }
+
+            window.castSpell = function() {
+                const name = document.getElementById('cust-name').value;
+                const item = document.getElementById('cust-item').value;
+                const address = document.getElementById('cust-address').value;
+                
+                if (name && item && address) {
+                    const text = `Greetings Wand Wizz Bakes!\n\nI want to summon: *${item}*\nFor: *${name}*\nDeliver to: *${address}*`;
+                    
+                    navigator.clipboard.writeText(text).then(() => {
+                        showMysticToast("Scroll Copied! <br> Opening Instagram DM...");
+                        setTimeout(() => {
+                            window.open('https://www.instagram.com/wandwizzbakes/', '_blank');
+                        }, 1500);
+                    }).catch(err => {
+                        console.error("Clipboard failure: ", err);
+                        window.open('https://www.instagram.com/wandwizzbakes/', '_blank');
+                    });
+                } else {
+                    showMysticToast("Fill all blanks in the Scroll first.");
+                }
+            }
+        });
+    </script>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>
