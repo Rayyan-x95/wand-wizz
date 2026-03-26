@@ -333,7 +333,7 @@ nav a:hover {
   text-align: left;
 }
 
-.sentence-form input {
+.sentence-form input, .sentence-form select {
   background: transparent;
   border: none;
   border-bottom: 1px dotted #1a120b;
@@ -347,16 +347,23 @@ nav a:hover {
   display: inline-block;
   vertical-align: middle;
   transition: border-bottom 0.4s ease;
+  cursor: pointer;
+  appearance: none; /* Hide default arrow for cleaner look */
+  -webkit-appearance: none;
 }
 
-.sentence-form input:focus {
+.sentence-form input:focus, .sentence-form select:focus {
   outline: none;
-  border-bottom: 2px solid #D1453B; /* Crimson signature */
+  border-bottom: 2px solid #D1453B;
 }
 
 /* Specific item configurations for sentence blank triggers */
 #cust-name { width: 140px; }
-#cust-item { width: 220px; }
+#cust-item { 
+  width: auto; 
+  min-width: 200px; 
+  max-width: 350px;
+}
 #cust-address { width: 330px; }
 
 /* Wax Seal Button */
