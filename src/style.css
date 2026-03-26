@@ -275,6 +275,9 @@ nav a:hover {
 .oreo-card .card-image { background-image: url('/oreo_brownie.png'); }
 .cupcake-card .card-image { background-image: url('/cupcakes.png'); }
 .nankhatai-card .card-image { background-image: url('/nankhatai.png'); }
+.blueberry-card .card-image { background-image: url('/blueberry.png'); }
+.strawberry-card .card-image { background-image: url('/strawberry.png'); }
+.pineapple-card .card-image { background-image: url('/pineapple.png'); }
 
 /* Order Section (Parchment Scroll) */
 #order {
